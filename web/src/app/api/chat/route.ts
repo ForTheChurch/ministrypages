@@ -1,4 +1,6 @@
 import { anthropic } from '@ai-sdk/anthropic'
+import config from '@payload-config'
+import { getPayload } from 'payload'
 import { frontendTools } from '@assistant-ui/react-ai-sdk'
 import { convertToModelMessages, stepCountIs, streamText } from 'ai'
 import { systemPrompt } from './prompt'
@@ -28,6 +30,14 @@ import { importYoutubeSermonTool } from '@/assistant/tools/importYoutubeSermon'
 export const maxDuration = 500
 
 export async function POST(req: Request) {
+  // The assistant's tools create, change and delete content with full access,
+  // so only signed-in admin users may use it.
+  const payload = await getPayload({ config })
+  const { user } = await payload.auth({ headers: req.headers })
+  if (!user) {
+    return Response.json({ error: 'Unauthorized' }, { status: 401 })
+  }
+
   const { messages, tools } = await req.json()
 
   const result = streamText({

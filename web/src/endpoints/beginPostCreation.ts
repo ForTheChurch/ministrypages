@@ -5,6 +5,10 @@ export const beginPostCreation = {
   path: '/begin-post-creation',
   method: 'post',
   handler: async (req: PayloadRequest) => {
+    if (!req.user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     if (typeof req.json !== 'function') {
       throw new Error('[/begin-post-creation] Request has no JSON method')
     }

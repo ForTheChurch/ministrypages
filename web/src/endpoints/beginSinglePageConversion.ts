@@ -5,6 +5,10 @@ export const beginSinglePageConversion = {
   path: '/begin-single-page-conversion',
   method: 'post',
   handler: async (req: PayloadRequest) => {
+    if (!req.user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     if (typeof req.json !== 'function') {
       throw new Error('[/begin-single-page-conversion] Request has no JSON method')
     }
