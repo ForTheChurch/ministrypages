@@ -16,7 +16,7 @@ export const revalidateEvent: CollectionAfterChangeHook<Event> = ({
       payload.logger.info(`Revalidating event at path: ${path}`)
 
       revalidatePath(path)
-      revalidateTag('events-sitemap')
+      revalidateTag('events-sitemap', 'max')
     }
 
     // If the post was previously published, we need to revalidate the old path
@@ -26,7 +26,7 @@ export const revalidateEvent: CollectionAfterChangeHook<Event> = ({
       payload.logger.info(`Revalidating old event at path: ${oldPath}`)
 
       revalidatePath(oldPath)
-      revalidateTag('events-sitemap')
+      revalidateTag('events-sitemap', 'max')
     }
   }
   return doc
@@ -37,7 +37,7 @@ export const revalidateDelete: CollectionAfterDeleteHook<Event> = ({ doc, req: {
     const path = `/events/${doc?.slug}`
 
     revalidatePath(path)
-    revalidateTag('events-sitemap')
+    revalidateTag('events-sitemap', 'max')
   }
 
   return doc
