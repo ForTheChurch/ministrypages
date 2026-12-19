@@ -6,7 +6,7 @@ export const revalidateLogo: GlobalAfterChangeHook = ({ doc, req: { payload, con
   if (!context.disableRevalidate) {
     payload.logger.info(`Revalidating logo`)
 
-    revalidateTag('global_logo')
+    revalidateTag('global_logo', 'max')
   }
 
   return doc
